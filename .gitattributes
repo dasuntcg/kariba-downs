@@ -5,3 +5,5 @@ assets/source/videos/** filter=lfs diff=lfs merge=lfs -text
 *.avi filter=lfs diff=lfs merge=lfs -text
 *.mkv filter=lfs diff=lfs merge=lfs -text
 assets/source/videos/**/*.md -filter -diff -merge text
+# site videos are small: store them as normal files so every host (Vercel) gets the real thing
+public/**/*.mp4 -filter -diff -merge -text
