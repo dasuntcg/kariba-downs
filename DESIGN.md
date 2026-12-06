@@ -275,7 +275,7 @@ Services run as one life, in order: Foal, Yearling, Racehorse, Broodmare, Any st
 - **Reading line:** the current stage belongs to the last service row whose top has passed 45% of the viewport height.
 
 ### Hero Film
-- A muted, looping drone film at full bleed. The wide cut plays on wide screens and a 9:16 cut plays on viewports narrower than 4:5. A poster still sits underneath it. Under reduced motion or save-data, only the still shows.
+- A muted, looping 21-second reel at full bleed, cut from the farm's films: fog at sunrise, mares and foals under the gums, a newborn foal, young horses galloping, mares at sunset, dissolving back into the sunrise. The wide cut plays on wide screens and a 9:16 cut plays on viewports narrower than 4:5. A poster still sits underneath it. Under reduced motion or save-data, only the still shows.
 - **Pause control:** a 44px circle with a 1px white border at 0.5 alpha. It sits bottom-right on wide screens and top-right below the header on phones. On hover it fills white with ink.
 
 ### Page Films

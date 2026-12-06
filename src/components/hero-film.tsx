@@ -18,10 +18,11 @@ function cut(): 'none' | 'portrait' | 'wide' {
   return window.matchMedia(PORTRAIT).matches ? 'portrait' : 'wide'
 }
 
-const SRC = {portrait: '/media/hero-avenue-portrait.mp4', wide: '/media/hero-avenue-1080.mp4'}
+const SRC = {portrait: '/media/hero-farm-portrait.mp4', wide: '/media/hero-farm-1080.mp4'}
 
 /**
- * The drone climbing the pear avenue in blossom, full bleed. A seamless muted
+ * A reel of the farm, full bleed: fog at sunrise, mares and foals, a newborn,
+ * young horses galloping, mares at sunset. A seamless muted
  * loop with its own still frame underneath; holds the still for visitors who
  * prefer reduced motion or save data, and can be paused.
  */
@@ -35,8 +36,8 @@ export function HeroFilm() {
       <div className="hero-media recede">
         <div className="settle-in absolute inset-0">
           <picture>
-            <source media={PORTRAIT} srcSet="/media/hero-avenue-portrait-poster.jpg" />
-            <img src="/media/hero-avenue-poster.jpg" alt="" fetchPriority="high" />
+            <source media={PORTRAIT} srcSet="/media/hero-farm-portrait-poster.jpg" />
+            <img src="/media/hero-farm-poster.jpg" alt="" fetchPriority="high" />
           </picture>
           {play !== 'none' ? (
             <video
@@ -70,7 +71,7 @@ export function HeroFilm() {
             }
           }}
           className="absolute top-[6.25rem] right-[var(--gutter)] z-10 md:top-auto md:bottom-[clamp(1.5rem,4vh,2.5rem)] grid size-11 place-items-center rounded-full border border-[rgb(255_255_255/0.5)] text-white transition-colors hover:bg-white hover:text-[var(--color-ink)]"
-          aria-label={paused ? 'Play the film of the avenue' : 'Pause the film of the avenue'}
+          aria-label={paused ? 'Play the film of the farm' : 'Pause the film of the farm'}
         >
           {paused ? (
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M4 2v10l8-5z" fill="currentColor" /></svg>
