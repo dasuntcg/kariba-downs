@@ -21,8 +21,8 @@ function cut(): 'none' | 'portrait' | 'wide' {
 const SRC = {portrait: '/media/hero-farm-portrait.mp4', wide: '/media/hero-farm-1080.mp4'}
 
 /**
- * A reel of the farm, full bleed: fog at sunrise, mares and foals, a newborn,
- * young horses galloping, mares at sunset. A seamless muted
+ * A reel of the farm, full bleed: young horses galloping, a newborn, mares and
+ * foals, mares at sunset, fog at sunrise. A seamless muted
  * loop with its own still frame underneath; holds the still for visitors who
  * prefer reduced motion or save data, and can be paused.
  */
