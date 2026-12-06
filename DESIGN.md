@@ -223,14 +223,14 @@ The system is flat. Depth comes from footage and from alternating night, charcoa
 
 ## Shapes
 
-Every edge is square (0 radius): buttons, fields, the hero enquiry starter, photographs and the stage bar. The one exception is the film's pause control, a 44px circle with a half-white 1px border. Its round form marks it as a player control, separate from the page's actions. Borders are 1px throughout. Photographs fill their frames with `object-fit: cover` and have no border, mat or rounded corner.
+Every edge is square (0 radius): buttons, fields, photographs and the stage bar. The one exception is the film's pause control, a 44px circle with a half-white 1px border. Its round form marks it as a player control, separate from the page's actions. Borders are 1px throughout. Photographs fill their frames with `object-fit: cover` and have no border, mat or rounded corner.
 
 ## Components
 
 ### Buttons
 Square, uppercase and tracked, at a confident 3.25rem tall.
 - **Shape:** square (0), 1px border, minimum height 3.25rem, horizontal padding 1.6rem. A trailing 18 × 10 line arrow sits 0.75rem from the text.
-- **Primary (green):** a Paddock Green fill with white text. It is used for Continue in the hero starter and for Send enquiry.
+- **Primary (green):** a Paddock Green fill with white text. It is used for the hero's Make an enquiry and for Send enquiry.
 - **Hover / Focus:** the fill deepens to Deep Paddock Green over 300ms ease-out-expo, and the arrow slides 4px right over 400ms. Focus shows a 2px Paddock Green outline at a 3px offset (white on dark regions).
 - **Disabled / Pending:** the fill turns Rail Grey, the label reads "Sending…" and the arrow is removed.
 - **White (on Paddock):** a white fill with Paddock Green text; on hover the fill drops to white at 0.86. It is the one button of a next-step strip.
@@ -248,10 +248,8 @@ Square, uppercase and tracked, at a confident 3.25rem tall.
 - **Error:** the border turns Error Red, with a 0.875rem Error Red message underneath.
 - **Labels:** sit above each field in the label style, in Weathered Slate. An "(optional)" hint is set in sentence case at normal tracking.
 
-### Hero Enquiry Starter
-A select set into the footage: "Enquire about [service]", followed by a green Continue button.
-- **Style:** a 1px white border at 0.55 alpha around a night tint at 0.38 alpha, up to 36rem wide. The "Enquire about" label is in Fog. The chosen value is set in Gilda Display at 1.25rem in white, with a white chevron.
-- **Behaviour:** Continue scrolls to the enquiry form with the type already chosen and focuses the name field. The same prefill runs from every service row's Enquire link.
+### Hero Action
+One green button under the hero's lede: "Make an enquiry". It scrolls to the enquiry form on the same page and focuses the name field; the visitor chooses what it is about in the form itself. No select or second step in the hero.
 
 ### Navigation
 - **Header:** transparent and laid over every page's photograph (or the Charcoal band on Privacy). It holds the white logo (3 to 3.75rem tall) on the left and, from 1280px, the six section links (About, The farm, Services, For sale, Results, News) in the label style at 0.85 opacity, which goes to full opacity and underlines on hover. The current section keeps a 2px Lifted Red underline and carries `aria-current`. A ghost Enquire button, linking to Contact, ends the row.
@@ -275,7 +273,7 @@ Services run as one life, in order: Foal, Yearling, Racehorse, Broodmare, Any st
 - **Reading line:** the current stage belongs to the last service row whose top has passed 45% of the viewport height.
 
 ### Hero Film
-- A muted, looping 21-second reel at full bleed, cut from the farm's films. It opens on horses in motion: young horses galloping, a newborn foal, mares and foals under the gums, mares in late light, mares at sunset, fog at sunrise, then dissolves back to the galloping horses. The wide cut plays on wide screens and a 9:16 cut plays on viewports narrower than 4:5. A poster still sits underneath it. Under reduced motion or save-data, only the still shows.
+- A muted, looping 28-second reel at full bleed, cut from the farm's films. It opens on horses in motion and alternates horses with the farm and its surrounds: young horses galloping, a newborn foal, the stables from above, mares and foals under the gums, river red gum country, a yearling led past the stables, mares in late light, the stable breezeway, mares at sunset, fog at sunrise, then back to the galloping horses. The wide cut plays on wide screens and a 9:16 cut plays on viewports narrower than 4:5. A poster still sits underneath it. Under reduced motion or save-data, only the still shows.
 - **Pause control:** a 44px circle with a 1px white border at 0.5 alpha. It sits bottom-right on wide screens and top-right below the header on phones. On hover it fills white with ink.
 
 ### Page Films
@@ -287,7 +285,7 @@ Services run as one life, in order: Foal, Yearling, Racehorse, Broodmare, Any st
 
 ### Motion
 One easing, ease-out-expo (`cubic-bezier(0.16, 1, 0.3, 1)`). It is scroll-linked wherever it follows the reader, and nothing loops except the films.
-- **Arrival:** the film settles from 1.08 scale to 1 over 2600ms. The headline, lede and starter rise 28px out of a 6px blur over 1100ms, staggered at 0, 160 and 300ms.
+- **Arrival:** the film settles from 1.08 scale to 1 over 2600ms. The headline, lede and action rise 28px out of a 6px blur over 1100ms, staggered at 0, 160 and 300ms.
 - **Hero recede:** as the hero scrolls out, the film clips in to an inset frame (9% top, 5% sides) and dims to 0.55 brightness. The copy lifts 8vh and fades over the first 55% of the exit.
 - **Opening frames:** photo bands and the services still open from an inset clip (7% by 6%) to the full frame as they arrive. The animation runs from the moment they enter until they cover 45% of the viewport.
 - **Gating:** all keyframe and scroll-linked motion runs only under `prefers-reduced-motion: no-preference`, and scroll-linked effects also require support for `animation-timeline`. Under reduced motion, prefilled jumps to the form scroll instantly.

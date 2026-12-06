@@ -118,7 +118,7 @@
     line-height: 1.4;
   }
   .num { font-variant-numeric: tabular-nums lining-nums; }
-  .font-display, .starter select { font-weight: var(--display-weight); }
+  .font-display { font-weight: var(--display-weight); }
 
   /* ---------- controls ---------- */
   .btn {
@@ -186,32 +186,6 @@
     background-position: right 1rem center;
   }
   textarea.field { min-height: 8.5rem; resize: vertical; }
-
-  /* the hero's enquiry starter: a select set into the footage */
-  .starter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    max-width: 36rem;
-    border: 1px solid rgb(255 255 255 / 0.55);
-    background: rgb(18 26 32 / 0.38);
-  }
-  .starter label { align-self: center; padding: 0 0 0 1.1rem; }
-  .starter select {
-    flex: 1 1 11rem;
-    min-width: 0;
-    min-height: 3.25rem;
-    padding: 0 2.5rem 0 0.6rem;
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    color: var(--color-white);
-    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 1rem center;
-    appearance: none;
-    border: 0;
-    border-radius: 0;
-  }
-  .starter select:focus-visible { outline: 2px solid var(--color-white); outline-offset: -4px; }
-  .starter option { color: var(--color-ink); background: var(--color-white); }
 
   /* ---------- lists ---------- */
   .rows > * { border-top: 1px solid var(--color-line); }

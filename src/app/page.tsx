@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import type {CSSProperties, ReactNode} from 'react'
 import {Band} from '@/components/band'
-import {Arrow, EnquiryLine} from '@/components/enquiry-line'
+import {Arrow} from '@/components/enquiry-line'
+import {PrefillButton} from '@/components/prefill-button'
 import {EnquirySection} from '@/components/enquiry-section'
 import {HeroFilm} from '@/components/hero-film'
 import {HorseList} from '@/components/horse-list'
@@ -43,8 +44,11 @@ export default async function Home() {
                 A thoroughbred farm on {acres} acres of {FARM.river} country at Arcadia, Northern Victoria. Foaled, raised, prepared and
                 rested, on the one farm.
               </p>
-              <div className="rise mt-8 max-w-[44rem]" style={delay(300)}>
-                <EnquiryLine />
+              <div className="rise mt-8" style={delay(300)}>
+                <PrefillButton type="" className="btn btn-green">
+                  Make an enquiry
+                  <Arrow />
+                </PrefillButton>
               </div>
             </div>
           </div>
