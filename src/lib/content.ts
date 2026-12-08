@@ -2,7 +2,7 @@ import 'server-only'
 import {cacheLife, cacheTag} from 'next/cache'
 import type {PortableTextBlock} from 'next-sanity'
 import {client} from '@/sanity/lib/client'
-import {FARM, SALE_RESULTS_FALLBACK, SERVICES, type HorseForSaleRow, type SaleResultRow, type ServiceEntry} from '@/content/farm'
+import {FARM, SALE_RESULTS_FALLBACK, SERVICES, STAFF_FALLBACK, type HorseForSaleRow, type SaleResultRow, type ServiceEntry} from '@/content/farm'
 import type {SanityPhoto} from './image'
 
 /** Services: Sanity copy where it exists, placeholder copy otherwise. Order and stage stay fixed. */
@@ -140,13 +140,14 @@ export async function getNewsPost(slug: string): Promise<NewsPage | null> {
 
 export type StaffRow = {name: string; role?: string; bio?: string; phone?: string; email?: string; photo?: SanityPhoto}
 
-/** Our People. Empty until staff under the new ownership are added in Sanity. */
+/** Our People: staff from Sanity, else the team the partners supplied in farm.ts. */
 export async function getStaff(): Promise<StaffRow[]> {
   'use cache'
   cacheLife('hours')
   cacheTag('sanity')
-  if (!client) return []
-  return client.fetch<StaffRow[]>(`*[_type == "staff"]|order(order asc, name asc){name, role, bio, phone, email, photo}`)
+  if (!client) return STAFF_FALLBACK
+  const rows = await client.fetch<StaffRow[]>(`*[_type == "staff"]|order(order asc, name asc){name, role, bio, phone, email, photo}`)
+  return rows.length ? rows : STAFF_FALLBACK
 }
 
 export type FarmDetails = {phone: string | null; email: string | null; address: string; instagram: string | null; facebook: string | null}
@@ -156,7 +157,7 @@ export async function getFarmDetails(): Promise<FarmDetails> {
   'use cache'
   cacheLife('hours')
   cacheTag('sanity')
-  const fallback: FarmDetails = {phone: FARM.phone, email: FARM.email, address: FARM.area, instagram: FARM.social.instagram, facebook: FARM.social.facebook}
+  const fallback: FarmDetails = {phone: FARM.phone, email: FARM.email, address: FARM.address, instagram: FARM.social.instagram, facebook: FARM.social.facebook}
   if (!client) return fallback
   const s = await client.fetch<{phone?: string; email?: string; address?: string; social?: {instagram?: string; facebook?: string}} | null>(
     `*[_type == "siteSettings"][0]{phone, email, address, social}`,

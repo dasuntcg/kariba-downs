@@ -41,8 +41,8 @@ export default async function Home() {
             <div className="wrap pt-36 pb-[clamp(2.5rem,8vh,5.5rem)]">
               <h1 id="hero-title" className="h-hero rise max-w-[16ch]">Every horse here is known by name.</h1>
               <p className="lede rise mt-6 text-fog" style={delay(160)}>
-                A thoroughbred farm on {acres} acres of {FARM.river} country at Arcadia, Northern Victoria. Foaled, raised, prepared and
-                rested, on the one farm.
+                A {acres}-acre thoroughbred farm on the {FARM.river} at Arcadia, in {FARM.region}. Foaled, raised, prepared and rested,
+                on the one farm.
               </p>
               <div className="rise mt-8" style={delay(300)}>
                 <PrefillButton type="" className="btn btn-green">
@@ -60,8 +60,8 @@ export default async function Home() {
             <div>
               <h2 id="farm-title" className="h-section max-w-[16ch]">{acres} acres of Goulburn River country</h2>
               <p className="lede soft mt-8">
-                The farm runs along {FARM.riverKm} kilometres of the {FARM.river}, with irrigated paddocks and room for every horse to
-                grow up properly. Formerly {FARM.formerly}: a new name on the same land.
+                Substantial {FARM.river} frontage, sand-based loam soils and irrigation across the whole property, away from busy roads.
+                Room for every horse to grow up properly. Formerly {FARM.formerly}: a new name on the same land.
               </p>
               <div className="mt-12 max-w-[52ch] border-t border-fog-line pt-6">
                 <p className="label">{month.name} on the farm</p>
@@ -74,11 +74,11 @@ export default async function Home() {
             </div>
             <dl className="rows self-end">
               {[
-                ['Land', `${acres} acres, irrigated`],
-                ['River', `${FARM.riverKm} km of ${FARM.river} frontage`],
+                ['Land', `${acres} acres, all irrigable`],
+                ['River', `${FARM.river} frontage`],
                 ['Neighbours', `${FARM.neighbourStuds.slice(0, -1).join(', ')} and ${FARM.neighbourStuds.at(-1)}`],
-                ['Also farmed', 'Cattle and seasonal cropping'],
-                ['Where', FARM.area],
+                ['Grown here', 'Our own cereal hay and lucerne'],
+                ['Where', FARM.address.replace('\n', ', ')],
               ].map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[8rem_minmax(0,1fr)] items-baseline gap-x-4 py-4">
                   <dt className="label soft">{k}</dt>

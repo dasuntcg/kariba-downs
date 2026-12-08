@@ -7,14 +7,13 @@ import {NextStep} from '@/components/next-step'
 import {PageHero} from '@/components/page-hero'
 import {SiteFooter} from '@/components/site-footer'
 import {SiteHeader} from '@/components/site-header'
-import {FARM, SALE_RESULTS_FALLBACK, STILLS} from '@/content/farm'
+import {FARM, PARTNERS, STILLS, STORY, VETS, VISION} from '@/content/farm'
 import {getStaff} from '@/lib/content'
-import {aud} from '@/lib/format'
 import {photoPosition, photoUrl} from '@/lib/image'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: `Kariba Downs is the farm that was ${FARM.formerly}, under new ownership: the same ${FARM.acres.toLocaleString('en-AU')} acres on the ${FARM.river}, with a new name.`,
+  description: `Kariba Downs is the farm that was ${FARM.formerly}, now owned by four partners: ${FARM.acres.toLocaleString('en-AU')} acres on the ${FARM.river}, in ${FARM.region}.`,
 }
 
 const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`
@@ -22,7 +21,6 @@ const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`
 export default async function AboutPage() {
   const staff = await getStaff()
   const acres = FARM.acres.toLocaleString('en-AU')
-  const roseiano = SALE_RESULTS_FALLBACK[0]
 
   return (
     <>
@@ -34,28 +32,36 @@ export default async function AboutPage() {
           lede={`Kariba Downs is the farm that was ${FARM.formerly}, now under new ownership. The paddocks, the river and the avenue are as they were. The name, and the people looking after the horses, are new.`}
         />
 
-        {/* ---------- what changed, and what didn't ---------- */}
+        {/* ---------- our story ---------- */}
         <section aria-labelledby="story-title" className="section bg-white">
           <div className="wrap grid gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-x-24">
-            <h2 id="story-title" className="h-section max-w-[14ch]">What changed, and what didn’t</h2>
-            <div className="grid gap-y-12 sm:grid-cols-2 sm:gap-x-12">
-              <div className="border-t border-line pt-6">
-                <h3 className="h-row">The land</h3>
-                <p className="soft mt-4">
-                  {acres} acres at {FARM.area.split(',')[0]}, with {FARM.riverKm} kilometres of {FARM.river} frontage and irrigated paddocks. The
-                  foaling unit still stands beside the manager’s residence, and cattle and seasonal cropping are still run alongside the horses.
-                </p>
-              </div>
-              <div className="border-t border-line pt-6">
-                <h3 className="h-row">The name</h3>
-                <p className="soft mt-4">
-                  For years the farm was {FARM.formerly}. Under that name it sold {roseiano.horse} to Coolmore for{' '}
-                  <span className="num">{aud(roseiano.price ?? 0)}</span> in July 2023. Under new ownership it is Kariba Downs.
-                </p>
-                <Link href="/results" className="text-link mt-6">
-                  Sale results
-                  <Arrow />
-                </Link>
+            <h2 id="story-title" className="h-section max-w-[14ch]">Our story</h2>
+            <div>
+              <p className="lede">{STORY[0]}</p>
+              {STORY.slice(1).map((p) => (
+                <p key={p} className="soft mt-6 max-w-[60ch] text-[1.125rem]">{p}</p>
+              ))}
+
+              <figure className="mt-14 border-t border-line pt-6">
+                <figcaption className="label text-green-ink">Our vision</figcaption>
+                <blockquote className="mt-4 font-display text-[clamp(1.375rem,1.1rem+0.9vw,1.875rem)] leading-snug">{VISION}</blockquote>
+              </figure>
+
+              <div className="mt-14 grid gap-y-12 sm:grid-cols-2 sm:gap-x-12">
+                <div className="border-t border-line pt-6">
+                  <h3 className="h-row">The land</h3>
+                  <p className="soft mt-4">
+                    {acres} acres at Arcadia on the {FARM.river}, in {FARM.region}, within an hour of most of its major studs. Sand-based loam,
+                    irrigable throughout, with substantial river frontage.
+                  </p>
+                </div>
+                <div className="border-t border-line pt-6">
+                  <h3 className="h-row">The name</h3>
+                  <p className="soft mt-4">
+                    For years the farm was {FARM.formerly}. Under new ownership, and a partnership of {PARTNERS.length} friends, it is Kariba
+                    Downs: a new name on the same land.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -70,8 +76,8 @@ export default async function AboutPage() {
                 ['Known by name', 'An experienced, hands-on team that knows each horse individually, by name and by nature.'],
                 ['Every stage, one farm', 'A horse can be foaled, weaned, prepared for the sales, spelled and pre-trained without ever leaving the property.'],
                 [
-                  'Next to the major studs',
-                  `${FARM.neighbourStuds.slice(0, -1).join(', ')} and ${FARM.neighbourStuds.at(-1)} are nearby, which makes walking mares out to their stallions practical.`,
+                  'Close to the major studs',
+                  `Within an hour of most of Victoria’s major studs, including ${FARM.neighbourStuds.slice(0, -1).join(', ')} and ${FARM.neighbourStuds.at(-1)}, with a walk-out service to every Victorian stallion.`,
                 ],
               ].map(([title, text]) => (
                 <li key={title} className="grid gap-y-3 py-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-x-16 md:py-12">
@@ -97,13 +103,13 @@ export default async function AboutPage() {
                 {staff.map((p) => {
                   const src = photoUrl(p.photo, 900, 1125)
                   return (
-                    <li key={p.name}>
-                      <div className="relative aspect-[4/5] bg-charcoal">
-                        {src ? (
+                    <li key={p.name} className={src ? undefined : 'border-t border-line pt-6'}>
+                      {src ? (
+                        <div className="relative mb-6 aspect-[4/5] bg-charcoal">
                           <Image src={src} alt={p.photo?.alt ?? p.name} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover" style={{objectPosition: photoPosition(p.photo)}} />
-                        ) : null}
-                      </div>
-                      <h3 className="h-row mt-6">{p.name}</h3>
+                        </div>
+                      ) : null}
+                      <h3 className="h-row">{p.name}</h3>
                       {p.role ? <p className="label mt-2 text-ink-soft">{p.role}</p> : null}
                       {p.bio ? <p className="soft mt-4">{p.bio}</p> : null}
                       {p.phone ? <a href={tel(p.phone)} className="num mt-4 block text-green-ink">{p.phone}</a> : null}
@@ -123,6 +129,18 @@ export default async function AboutPage() {
                 </div>
               </div>
             )}
+
+            <div className="mt-24 grid gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-16">
+              <h3 className="h-row">Our vets</h3>
+              <dl className="rows">
+                {VETS.map((v) => (
+                  <div key={v.name} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-baseline gap-x-6 py-4">
+                    <dt className="font-display text-[1.25rem] leading-snug">{v.name}</dt>
+                    <dd className="label soft">{v.role}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </section>
 

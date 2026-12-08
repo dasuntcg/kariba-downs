@@ -8,7 +8,7 @@ const showFontTrial = process.env.NODE_ENV === 'development' || process.env.NEXT
 export const metadata: Metadata = {
   title: {default: 'Kariba Downs · Thoroughbred farm, Northern Victoria', template: '%s · Kariba Downs'},
   description:
-    'A thoroughbred farm on 1,700 acres of Goulburn River country in Northern Victoria. Foaling, weaning, yearling prep, pre-training, spelling, broodmare care and agistment, all on one farm.',
+    'A 460-acre thoroughbred farm on the Goulburn River at Arcadia, in Victoria’s prime thoroughbred breeding country. Foaling, weaning, yearling prep, pre-training, spelling, broodmare care and agistment, all on one farm.',
 }
 
 export const viewport: Viewport = {themeColor: '#1e2a32'}

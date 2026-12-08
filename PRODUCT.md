@@ -30,7 +30,7 @@ In priority order:
 
 1. **The people and their care.** An experienced, hands-on team that knows each horse individually.
 2. **Every stage, one farm.** A horse can be foaled, weaned, prepped, spelled and pre-trained without leaving the property.
-3. **The land itself.** 1700 acres with 15 km of Goulburn River frontage and irrigated pasture.
+3. **The land itself.** 460 acres with substantial Goulburn River frontage, sand-based loam, irrigable throughout, in Victoria's prime thoroughbred breeding country.
 4. **Next to the major studs.** Close to Darley, Swettenham, Yulong and Widden, which makes **Walk-out** practical.
 
 ## Operating Context
@@ -70,7 +70,7 @@ In priority order:
 - The logo files (above).
 - A few photos and videos from the farm, to go in `assets/source/` and be used as working placeholders so the Proprietor can see progress. A professional shoot may replace them later. Videos are stored with Git LFS.
 - The previous website's films (noorilimpark.com.au, downloaded 6 Dec 2026, in `assets/source/videos/noorilim-site/`): horses, foals, the stables and aerials, used as page loops. Anything showing the Noorilim name, logo, freeze brand or entrance sign, and the former staff interviews and portraits, is not used. **To confirm:** that the new owners hold the rights to this footage (it may belong to the previous owners or the videographer).
-- Farm facts confirmed as still true: 1700 acres, 15 km of Goulburn River frontage, irrigation, a foaling unit next to the manager's residence, and cattle and cropping alongside the horses.
+- Farm facts, corrected by the partners (Sean Dingwall, forwarded by Chris Dziedzic, 7 Dec 2026): 460 acres (not 1,700), substantial Goulburn River frontage (no km figure; the old 15 km was wrong), 145 Carters Road, Arcadia VIC 3631, the whole property irrigable, own cereal hay and lucerne, two barns with horse walkers, a foaling unit with cameras and floodlights, a high-care mare and foal barn, crushes in three places, a walk-out service to all Victorian stallions. Team, vision and story supplied by Sean (in `src/content/farm.ts`). **To confirm:** whether cattle are still run; Chris's and Kerry's titles and Kerry's surname; phone, email and socials.
 - History: Miss Roseiano was sold to Coolmore for $1.275m in July 2023, under the Noorilim Park name.
 - Privacy policy draft: [docs/content/privacy-policy.md](docs/content/privacy-policy.md).
 - **Absent, do not fabricate:** testimonials, client names, Owner names, prices or rates, staff names and profiles under the new ownership, or awards.

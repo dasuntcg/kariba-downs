@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: 'Enquire about foaling, weaning, yearling prep, pre-training, spelling, broodmare care, agistment or a horse for sale at Kariba Downs, Arcadia, Northern Victoria.',
 }
 
-const MAP = 'https://www.google.com/maps/search/?api=1&query=Arcadia%2C+Victoria+3631'
+const MAP = 'https://www.google.com/maps/search/?api=1&query=145+Carters+Road%2C+Arcadia+VIC+3631'
 const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`
 
 export default async function ContactPage() {

@@ -14,10 +14,10 @@ const studs = `${FARM.neighbourStuds.slice(0, -1).join(', ')} and ${FARM.neighbo
 
 export const metadata: Metadata = {
   title: 'The farm',
-  description: `${acres} irrigated acres at Arcadia, Northern Victoria, with ${FARM.riverKm} km of ${FARM.river} frontage, a foaling unit and stable yard, close to ${studs}.`,
+  description: `${acres} irrigable acres at Arcadia, Northern Victoria, with ${FARM.river} frontage, two barns, a foaling unit and a high-care mare and foal barn, within an hour of ${studs}.`,
 }
 
-const MAP = 'https://www.google.com/maps/search/?api=1&query=Arcadia%2C+Victoria+3631'
+const MAP = 'https://www.google.com/maps/search/?api=1&query=145+Carters+Road%2C+Arcadia+VIC+3631'
 
 export default async function FarmPage() {
   const month = await getFarmMonth()
@@ -29,7 +29,7 @@ export default async function FarmPage() {
         <PageHero
           still={STILLS.fog}
           title="The farm at Arcadia"
-          lede={`${acres} irrigated acres on the ${FARM.river}, in the thoroughbred country of Northern Victoria. Room for every horse to grow up properly.`}
+          lede={`${acres} acres on the ${FARM.river}, in ${FARM.region}. Room for every horse to grow up properly.`}
         />
 
         {/* ---------- where it is ---------- */}
@@ -38,8 +38,8 @@ export default async function FarmPage() {
             <div>
               <h2 id="where-title" className="h-section max-w-[15ch]">On the river, among the studs</h2>
               <p className="lede soft mt-8">
-                The farm runs along {FARM.riverKm} kilometres of the {FARM.river} at Arcadia. {studs} are close by, which makes walking a mare out
-                to her stallion practical.
+                The farm has substantial {FARM.river} frontage at Arcadia, within an hour of most of Victoria’s major studs, including {studs}.
+                We offer a walk-out service to every stallion in Victoria.
               </p>
               <a href={MAP} className="text-link mt-10" rel="noopener">
                 Arcadia on the map
@@ -48,8 +48,8 @@ export default async function FarmPage() {
             </div>
             <dl className="rows self-end">
               {[
-                ['Where', FARM.area],
-                ['River', `${FARM.riverKm} km of ${FARM.river} frontage`],
+                ['Where', FARM.address.replace('\n', ', ')],
+                ['River', `${FARM.river} frontage`],
                 ['Neighbours', studs],
               ].map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[8rem_minmax(0,1fr)] items-baseline gap-x-4 py-4">
@@ -68,15 +68,23 @@ export default async function FarmPage() {
           <div className="wrap">
             <div className="grid gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-x-16">
               <h2 id="facilities-title" className="h-section max-w-[14ch]">What’s on the ground</h2>
-              <p className="lede soft">Everything a horse needs from the night it is foaled, on the one property.</p>
+              <p className="lede soft">
+                Everything a horse needs from the night it is foaled, on the one property. Away from busy roads, it is a peaceful life for horses
+                and people alike.
+              </p>
             </div>
             <dl className="rows mt-16 lg:mt-24">
               {[
-                ['Land', `${acres} acres of irrigated paddocks.`],
-                ['Foaling unit', 'Beside the manager’s residence.'],
-                ['Stable yard', 'Stable blocks around a central yard, with a walking track set into the lawn.'],
-                ['River', `${FARM.riverKm} kilometres of ${FARM.river} frontage.`],
-                ['Also farmed', 'Cattle and seasonal cropping, run alongside the horses.'],
+                ['Land', `${acres} acres of sand-based loam, and the whole property can be irrigated.`],
+                ['Pasture', 'Natural grasses and improved fodder, managed as naturally as possible, with rotational grazing and cropping to replenish the soil.'],
+                ['Hay', 'We grow much of our own, both cereal hay and lucerne.'],
+                ['Barns', 'Two working barns with horse walkers, so drafts can be kept apart when preparing yearlings.'],
+                ['Foaling unit', 'An extensive foaling unit with cameras and floodlights, beside the manager’s residence.'],
+                ['Mare and foal barn', 'A separate high-care barn for mares and foals.'],
+                ['Crushes', 'Mare and foal crushes in three places around the property.'],
+                ['Paddocks', 'Well fenced, with a horse-rail top rail on every paddock.'],
+                ['Feed', 'Several hay and feed sheds.'],
+                ['Also farmed', 'Cattle, run alongside the horses.'],
               ].map(([k, v]) => (
                 <div key={k} className="grid gap-y-2 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-x-16 md:py-10">
                   <dt className="h-row">{k}</dt>

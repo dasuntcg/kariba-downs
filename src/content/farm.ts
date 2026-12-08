@@ -1,16 +1,20 @@
 /**
  * Placeholder content used until Sanity is connected (and as defaults after).
- * Facts here are confirmed in PRODUCT.md. Nothing in this file is invented
- * marketing: no testimonials, rates, staff or awards.
+ * Facts here are confirmed in PRODUCT.md or supplied by the partners. Nothing in
+ * this file is invented marketing: no testimonials, rates or awards.
  */
 
 export const FARM = {
   name: 'Kariba Downs',
   formerly: 'Noorilim Park',
   area: 'Arcadia, Northern Victoria',
-  acres: 1700,
-  riverKm: 15,
+  /** Street address, one line per row (rendered with pre-line). */
+  address: '145 Carters Road\nArcadia VIC 3631',
+  /** Confirmed by the partners (Sean Dingwall, 7 Dec 2026). The old site's 1,700 acres and 15 km were wrong. */
+  acres: 460,
   river: 'Goulburn River',
+  /** Where Arcadia sits, for visitors who don't know it (Luke Trevanion, 7 Dec 2026). */
+  region: 'Victoria’s prime thoroughbred breeding country',
   neighbourStuds: ['Darley', 'Swettenham', 'Yulong', 'Widden'],
   /** Supplied later by the Proprietor. The call action stays hidden until set. */
   phone: null as string | null,
@@ -88,7 +92,7 @@ export const SERVICES: ServiceEntry[] = [
     title: 'Foaling',
     stage: 'Foal',
     when: 'Aug – Nov',
-    summary: 'Mares come to foal down in the foaling unit beside the manager’s residence, and stay with their foals through the first weeks.',
+    summary: 'Mares foal down in an extensive foaling unit, watched by cameras and lit by floodlights, and stay with their foals through the first weeks.',
     ask: ['The mare’s name, and the stallion she is in foal to', 'Her due date', 'Whether she will stay on afterwards, or walk out to be covered again'],
     still: STILLS.newborn,
   },
@@ -97,7 +101,7 @@ export const SERVICES: ServiceEntry[] = [
     title: 'Weaning',
     stage: 'Foal',
     when: 'Feb – May',
-    summary: 'Foals are weaned from their dams and raised on irrigated pasture until they turn yearlings on 1 August.',
+    summary: 'Foals are weaned from their dams, then grown out on irrigated pasture or prepared for the weanling sales.',
     ask: ['How many foals, and when they were foaled', 'Where they are now', 'How long you would like them to stay'],
     still: STILLS.weanlings,
   },
@@ -106,7 +110,7 @@ export const SERVICES: ServiceEntry[] = [
     title: 'Yearling Prep',
     stage: 'Yearling',
     when: 'Nov – Apr',
-    summary: 'Yearlings are conditioned, handled and presented for the sales ring.',
+    summary: 'Yearlings are grown out and prepared for the sales ring, in two barns with horse walkers that keep each draft apart.',
     ask: ['How many yearlings', 'The sale you are aiming for', 'When they can arrive'],
     still: STILLS.ledYearling,
   },
@@ -124,7 +128,7 @@ export const SERVICES: ServiceEntry[] = [
     title: 'Spelling',
     stage: 'Racehorse',
     when: 'Year-round',
-    summary: 'Racehorses rest and recover in open paddocks between racing preparations.',
+    summary: 'Racehorses rest and recover between preparations, in individual yards and paddocks or in larger groups in open paddocks.',
     ask: ['How many horses, and who trains them', 'When they are coming off the track', 'How long a break you have in mind'],
     still: STILLS.mareGrazing,
   },
@@ -133,7 +137,7 @@ export const SERVICES: ServiceEntry[] = [
     title: 'Broodmare Care',
     stage: 'Broodmare',
     when: 'Year-round',
-    summary: 'Year-round care of broodmares, with walk-out to the stallions at Darley, Swettenham, Yulong and Widden nearby.',
+    summary: 'Care and boarding for dry mares, mares in foal and mares with foals at foot, with a walk-out service to every stallion in Victoria.',
     ask: ['How many mares', 'The stallions you are considering', 'Whether any are in foal now'],
     still: STILLS.goldenMares,
   },
@@ -142,7 +146,7 @@ export const SERVICES: ServiceEntry[] = [
     title: 'Agistment',
     stage: 'Any stage',
     when: 'Year-round',
-    summary: 'Grazing and daily care for horses at any stage, across 1,700 acres.',
+    summary: 'Grazing and daily care for horses at any stage, across 460 acres.',
     ask: ['How many horses, and at what stage of life', 'When they would arrive', 'How long they would stay'],
     still: STILLS.sunsetMares,
   },
@@ -180,3 +184,42 @@ export const SALE_RESULTS_FALLBACK: SaleResultRow[] = [
 ]
 
 export type HorseForSaleRow = {slug: string; name: string; description: string; price: number | null}
+
+/* ---------- About copy, supplied by Sean Dingwall (26 Nov 2026), lightly edited ---------- */
+
+export const PARTNERS = ['Chris', 'Lynn', 'Luke', 'Kerry']
+
+export const VISION =
+  'Kariba Downs is a boutique horse farm offering the highest quality of care to our clients and their valuable bloodstock, providing the best possible platform for young athletes to launch their careers.'
+
+export const STORY = [
+  'Kariba Downs was born out of the partners’ shared love of racing and breeding, and their wish to create the perfect environment for horses to live, grow, rest and recuperate. The friendship and love of the horse shared by Chris, Lynn, Luke and Kerry is the fabric from which the farm has been crafted.',
+  'They started Kariba Downs not only to give their own horses the best care and support, but to give current and new clients the same high level of care. We enjoy our horses, and we hope the farm lets others enjoy theirs to the utmost.',
+  'Kariba Downs is just beginning its journey, but the foundations have been set deep to make sure that vision is met.',
+]
+
+export type StaffEntry = {name: string; role?: string; bio?: string}
+
+/** Our People until staff are added in Sanity. Names, roles and bios as the partners supplied them. */
+export const STAFF_FALLBACK: StaffEntry[] = [
+  {name: 'Lynn Cole', role: 'Farm Director'},
+  {name: 'Luke Trevanion', role: 'Farm Director'},
+  {
+    name: 'Cathy Dingwall',
+    role: 'Farm Manager',
+    bio: 'Cathy has more than 25 years’ experience in large farm management, most recently three and a half years as farm manager at Blue Gum Farm. A dedicated professional, she is excited to create an exceptional experience for owners and their horses.',
+  },
+  {
+    name: 'Gabby Dingwall',
+    role: 'Yearling Manager',
+    bio: 'Gabby has recently returned from working in Europe to take on the role of yearling manager. She has been around horses, thoroughbreds and breeding farms her whole life, and with her tertiary studies complete, she is well placed to help build the farm’s vision.',
+  },
+  {name: 'Ty Siermans', role: 'Maintenance'},
+]
+
+/** The vets the farm works with. */
+export const VETS: {name: string; role: string}[] = [
+  {name: 'Claire Brown', role: 'Reproduction veterinarian'},
+  {name: 'Tom Russell', role: 'Specialist surgeon'},
+  {name: 'Racetrack Practice', role: 'General veterinary care'},
+]
